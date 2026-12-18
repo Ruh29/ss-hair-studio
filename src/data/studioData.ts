@@ -1,9 +1,17 @@
 export interface StudioService {
   id: string;
   title: string;
-  pillar: "mens" | "bridal" | "occasion";
+  pillar: "hair" | "makeup" | "bridal" | "mens";
   description: string;
   highlights: string[];
+}
+
+export interface ProfessionRole {
+  id: "hair" | "makeup" | "bridal" | "mens";
+  badge: string;
+  title: string;
+  summary: string;
+  examples: string[];
 }
 
 export interface SignatureLook {
@@ -42,11 +50,46 @@ export const STUDIO_INFO = {
   ],
 };
 
+export const PROFESSION_ROLES: ProfessionRole[] = [
+  {
+    id: "hair",
+    badge: "01 · Hair Artist",
+    title: "Professional Hair Artist",
+    summary:
+      "Trendy men's haircuts, straight-hair textured cuts, skin fades, and intricate bridal hairstyling.",
+    examples: ["Skin Fades", "Straight Hair Cut", "Floral Gajra Buns", "Bridal Braids"],
+  },
+  {
+    id: "makeup",
+    badge: "02 · Makeup Artist",
+    title: "Certified Makeup Artist",
+    summary:
+      "Breathable, camera-ready HD makeup for engagements, Haldi ceremonies, receptions, and parties.",
+    examples: ["Engagement Soft Glow", "Haldi Look", "Smokey Eyes", "Glossy Party Glam"],
+  },
+  {
+    id: "bridal",
+    badge: "03 · Bridal Artist",
+    title: "Royal Bridal & Draping Artist",
+    summary:
+      "Complete regional & traditional bridal transformations with authentic saree draping and jewellery setting.",
+    examples: ["Rajasthani Royal", "Marathi Mulgi", "Bengali Bride", "Banarasi & Nauvari Draping"],
+  },
+  {
+    id: "mens",
+    badge: "04 · Men's Grooming",
+    title: "Men's Grooming & Makeover",
+    summary:
+      "Full grooming sessions for grooms, family events, and everyday sharp confidence.",
+    examples: ["Groom Makeover", "Beard Sculpting", "Volume Blow-Dry", "Mess-to-Art Cut"],
+  },
+];
+
 export const STUDIO_SERVICES: StudioService[] = [
   {
     id: "mens-hair-artistry",
     title: "Men's Hair Artistry & Skin Fades",
-    pillar: "mens",
+    pillar: "hair",
     description:
       "Precision cuts tailored to your face structure, hair texture, and everyday confidence.",
     highlights: [
@@ -72,7 +115,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   {
     id: "occasion-makeup-looks",
     title: "Engagement, Haldi & Party Glam",
-    pillar: "occasion",
+    pillar: "makeup",
     description:
       "Soft, luminous, and camera-ready finishes for every pre-wedding ceremony and evening event.",
     highlights: [
@@ -111,7 +154,7 @@ export const STUDIO_SERVICES: StudioService[] = [
   {
     id: "hd-editorial-finish",
     title: "HD & Soft-Skin Studio Finish",
-    pillar: "occasion",
+    pillar: "makeup",
     description:
       "Long-wear, breathable makeup artistry designed to look natural in person and radiant on camera.",
     highlights: [

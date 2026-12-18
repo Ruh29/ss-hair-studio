@@ -16,18 +16,25 @@ import {
   Menu,
   ExternalLink,
   Copy,
+  Palette,
+  Crown,
+  UserCheck,
+  ArrowRight,
 } from "lucide-react";
 import {
   STUDIO_INFO,
   STUDIO_SERVICES,
   SIGNATURE_LOOKS,
+  PROFESSION_ROLES,
 } from "@/data/studioData";
 import BeforeAfterStudio from "@/components/BeforeAfterStudio";
 
 type LookFilter = "all" | "bridal" | "mens" | "occasion" | "hairstyling";
+type ServiceFilter = "all" | "hair" | "makeup" | "bridal" | "mens";
 
 export default function StudioExperience() {
   const [lookFilter, setLookFilter] = useState<LookFilter>("all");
+  const [serviceFilter, setServiceFilter] = useState<ServiceFilter>("all");
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -39,6 +46,11 @@ export default function StudioExperience() {
     if (lookFilter === "all") return SIGNATURE_LOOKS;
     return SIGNATURE_LOOKS.filter((look) => look.category === lookFilter);
   }, [lookFilter]);
+
+  const filteredServices = useMemo(() => {
+    if (serviceFilter === "all") return STUDIO_SERVICES;
+    return STUDIO_SERVICES.filter((s) => s.pillar === serviceFilter);
+  }, [serviceFilter]);
 
   const selectedServiceObjects = useMemo(
     () => STUDIO_SERVICES.filter((s) => selectedServices.includes(s.id)),
@@ -199,18 +211,36 @@ export default function StudioExperience() {
               </div>
 
               <h1 className="font-serif-editorial mt-5 text-5xl font-bold leading-[1.04] text-[#12312b] sm:text-6xl lg:text-7xl">
-                Hair Artistry &amp;{" "}
-                <span className="champagne-text italic">Bridal Elegance</span>
+                Hair, Makeup &amp;{" "}
+                <span className="champagne-text italic">Bridal Studio</span>
               </h1>
 
+              {/* Clear Profession Badges */}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {[
+                  { label: "Hair Artist", icon: Scissors },
+                  { label: "Makeup Artist", icon: Palette },
+                  { label: "Bridal Artist", icon: Crown },
+                  { label: "Men's Grooming", icon: UserCheck },
+                ].map(({ label, icon: Icon }) => (
+                  <span
+                    key={label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#12312b]/15 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#12312b] shadow-xs"
+                  >
+                    <Icon className="h-3.5 w-3.5 text-[#b88c3a]" />
+                    <span>{label}</span>
+                  </span>
+                ))}
+              </div>
+
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4b5954] sm:text-lg">
-                Crafted by{" "}
+                By{" "}
                 <span className="font-semibold text-[#12312b]">
                   {STUDIO_INFO.artistName}
                 </span>{" "}
-                ({STUDIO_INFO.artistHandle}). From sharp men&apos;s skin fades
-                and straight-hair transformations to royal regional bridal
-                makeovers &amp; saree draping in Barwani, MP.
+                ({STUDIO_INFO.artistHandle}). Everything in one place — from
+                men&apos;s haircuts &amp; skin fades to party makeup, saree
+                draping, and royal bridal makeovers in Barwani.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -276,6 +306,65 @@ export default function StudioExperience() {
                   {stat.label}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What Vipin Shreewas Does — Simple & Informative Profession Overview */}
+      <section
+        id="professions"
+        className="border-t border-[#12312b]/10 bg-white py-14 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#9b7024]">
+              Complete Expertise Under One Roof
+            </p>
+            <h2 className="font-serif-editorial mt-2 text-3xl font-bold text-[#12312b] sm:text-4xl">
+              What We Do at{" "}
+              <span className="champagne-text italic">SS Hair Studio</span>
+            </h2>
+            <p className="mt-2 text-sm text-[#4b5954] sm:text-base">
+              Tap any specialty below to jump directly to its services.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PROFESSION_ROLES.map((role) => (
+              <a
+                key={role.id}
+                href="#services"
+                onClick={() => setServiceFilter(role.id)}
+                className="group flex flex-col justify-between rounded-2xl border border-[#12312b]/12 bg-[#faf7f2] p-5 transition hover:border-[#12312b] hover:bg-white hover:shadow-md"
+              >
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#9b7024]">
+                    {role.badge}
+                  </span>
+                  <h3 className="font-serif-editorial mt-2 text-2xl font-bold text-[#12312b]">
+                    {role.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4b5954]">
+                    {role.summary}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {role.examples.map((ex) => (
+                      <span
+                        key={ex}
+                        className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-[#12312b] ring-1 ring-[#12312b]/10"
+                      >
+                        {ex}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#12312b] group-hover:text-[#9b7024]">
+                  <span>See Services</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                </span>
+              </a>
             ))}
           </div>
         </div>
@@ -354,22 +443,58 @@ export default function StudioExperience() {
       {/* Services Showcase */}
       <section id="services" className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#9b7024]">
-              What We Do
-            </p>
-            <h2 className="font-serif-editorial mt-2 text-4xl font-bold text-[#12312b] sm:text-5xl">
-              Studio <span className="champagne-text italic">Services</span>
-            </h2>
-            <p className="mt-3 text-sm text-[#4b5954] sm:text-base">
-              Select the services you&apos;re interested in to build a quick
-              appointment request for Instagram DM.
-            </p>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#9b7024]">
+                Simple &amp; Clear Menu
+              </p>
+              <h2 className="font-serif-editorial mt-2 text-4xl font-bold text-[#12312b] sm:text-5xl">
+                Studio <span className="champagne-text italic">Services</span>
+              </h2>
+              <p className="mt-3 text-sm text-[#4b5954] sm:text-base">
+                Filter by specialty and tap any service to add it to your
+                Instagram DM booking request.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                { key: "all", label: "All Services" },
+                { key: "hair", label: "Hair Artist" },
+                { key: "makeup", label: "Makeup Artist" },
+                { key: "bridal", label: "Bridal Artist" },
+                { key: "mens", label: "Men's Grooming" },
+              ].map((tab) => {
+                const active = serviceFilter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setServiceFilter(tab.key as ServiceFilter)}
+                    className={`min-h-[40px] whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition ${
+                      active
+                        ? "bg-[#12312b] text-[#faf7f2] shadow-sm"
+                        : "border border-[#12312b]/25 bg-white text-[#12312b] hover:border-[#12312b]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {STUDIO_SERVICES.map((service) => {
+            {filteredServices.map((service) => {
               const isSelected = selectedServices.includes(service.id);
+              const pillarLabel =
+                service.pillar === "hair"
+                  ? "Hair Artist"
+                  : service.pillar === "makeup"
+                  ? "Makeup Artist"
+                  : service.pillar === "bridal"
+                  ? "Bridal Artist"
+                  : "Men's Grooming";
               return (
                 <div
                   key={service.id}
@@ -381,11 +506,7 @@ export default function StudioExperience() {
                 >
                   <div>
                     <span className="inline-block rounded-full bg-[#f3ede2] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#12312b]">
-                      {service.pillar === "mens"
-                        ? "Men's Grooming"
-                        : service.pillar === "bridal"
-                        ? "Bridal & Draping"
-                        : "Occasion Glam"}
+                      {pillarLabel}
                     </span>
                     <h3 className="font-serif-editorial mt-3 text-2xl font-bold text-[#12312b]">
                       {service.title}
