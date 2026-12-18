@@ -94,7 +94,7 @@ export default function StudioExperience() {
             </div>
           </a>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[#3c4a45] md:flex">
+          <nav className="hidden items-center gap-6 whitespace-nowrap text-sm font-medium text-[#3c4a45] lg:flex xl:gap-7">
             <a href="#artist" className="transition hover:text-[#12312b]">
               The Artist
             </a>
@@ -134,7 +134,7 @@ export default function StudioExperience() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle Menu"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#12312b]/20 text-[#12312b] md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#12312b]/20 text-[#12312b] lg:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -146,7 +146,7 @@ export default function StudioExperience() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-[#12312b]/10 bg-[#faf7f2] px-4 py-4 md:hidden">
+          <div className="border-t border-[#12312b]/10 bg-[#faf7f2] px-4 py-4 lg:hidden">
             <div className="flex flex-col gap-3 text-sm font-medium text-[#2c3833]">
               <a
                 href="#artist"
