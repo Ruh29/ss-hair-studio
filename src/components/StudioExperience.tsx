@@ -80,15 +80,15 @@ export default function StudioExperience() {
       {/* Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-[#12312b]/10 bg-[#faf7f2]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-          <a href="#" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#12312b] text-[#dfc07c] shadow-sm">
-              <Scissors className="h-5 w-5" />
+          <a href="#" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#12312b] text-[#dfc07c] shadow-sm sm:h-10 sm:w-10">
+              <Scissors className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
-            <div>
-              <p className="font-serif-editorial text-lg font-bold tracking-wide text-[#12312b] sm:text-xl">
+            <div className="min-w-0">
+              <p className="font-serif-editorial truncate text-base font-bold tracking-wide text-[#12312b] sm:text-xl">
                 SS HAIR STUDIO
               </p>
-              <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#6d6250]">
+              <p className="truncate text-[10px] font-medium uppercase tracking-[0.18em] text-[#6d6250] sm:tracking-[0.22em]">
                 By Vipin Shreewas · Barwani
               </p>
             </div>
@@ -115,13 +115,13 @@ export default function StudioExperience() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setBookingOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#12312b] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#faf7f2] shadow-sm transition hover:bg-[#19423a] sm:px-5 sm:py-2.5"
+              className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#12312b] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#faf7f2] shadow-sm transition hover:bg-[#19423a] sm:min-h-[44px] sm:gap-2 sm:px-5 sm:py-2.5"
             >
-              <Instagram className="h-4 w-4 text-[#dfc07c]" />
+              <Instagram className="h-4 w-4 shrink-0 text-[#dfc07c]" />
               <span>Book DM</span>
               {selectedServices.length > 0 && (
                 <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#dfc07c] px-1.5 text-[11px] font-bold text-[#12312b]">
@@ -134,7 +134,7 @@ export default function StudioExperience() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle Menu"
-              className="rounded-lg border border-[#12312b]/20 p-2 text-[#12312b] md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#12312b]/20 text-[#12312b] md:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -213,11 +213,11 @@ export default function StudioExperience() {
                 makeovers &amp; saree draping in Barwani, MP.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <button
                   type="button"
                   onClick={() => setBookingOpen(true)}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#12312b] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#faf7f2] shadow-lg transition hover:bg-[#19423a]"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-[#12312b] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#faf7f2] shadow-lg transition hover:bg-[#19423a] sm:w-auto"
                 >
                   <Send className="h-4 w-4 text-[#dfc07c]" />
                   <span>Book Appointment</span>
@@ -225,7 +225,7 @@ export default function StudioExperience() {
 
                 <a
                   href="#portfolio"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#12312b]/30 bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#12312b] transition hover:border-[#12312b]"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#12312b]/30 bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-[#12312b] transition hover:border-[#12312b] sm:w-auto"
                 >
                   <span>Explore Signature Looks</span>
                 </a>

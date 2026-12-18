@@ -108,7 +108,7 @@ export default function BeforeAfterStudio({
                       setActiveTab(t.id);
                       setSplitPct(50);
                     }}
-                    className={`rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
+                    className={`min-h-[40px] whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:px-5 sm:py-2.5 ${
                       active
                         ? "bg-[#12312b] text-[#faf7f2] shadow-md"
                         : "border border-[#12312b]/25 bg-white text-[#12312b] hover:border-[#12312b]"
@@ -150,7 +150,7 @@ export default function BeforeAfterStudio({
                 <button
                   type="button"
                   onClick={() => onToggleService(current.serviceId)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition ${
+                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition ${
                     isAdded
                       ? "bg-[#12312b] text-[#f5e3b8]"
                       : "border border-[#12312b] text-[#12312b] hover:bg-[#12312b] hover:text-white"
