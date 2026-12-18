@@ -28,6 +28,7 @@ import {
   PROFESSION_ROLES,
 } from "@/data/studioData";
 import BeforeAfterStudio from "@/components/BeforeAfterStudio";
+import VideoShowcase from "@/components/VideoShowcase";
 
 type LookFilter = "all" | "bridal" | "mens" | "occasion" | "hairstyling";
 type ServiceFilter = "all" | "hair" | "makeup" | "bridal" | "mens";
@@ -122,6 +123,9 @@ export default function StudioExperience() {
             <a href="#portfolio" className="transition hover:text-[#12312b]">
               Signature Looks
             </a>
+            <a href="#reels" className="transition hover:text-[#12312b]">
+              Reels
+            </a>
             <a href="#location" className="transition hover:text-[#12312b]">
               Studio
             </a>
@@ -187,6 +191,13 @@ export default function StudioExperience() {
                 className="py-1.5"
               >
                 Signature Looks
+              </a>
+              <a
+                href="#reels"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5"
+              >
+                Studio Reels
               </a>
               <a
                 href="#location"
@@ -439,6 +450,9 @@ export default function StudioExperience() {
         selectedServices={selectedServices}
         onToggleService={toggleService}
       />
+
+      {/* Studio Reels & Video Showcase */}
+      <VideoShowcase />
 
       {/* Services Showcase */}
       <section id="services" className="py-16 sm:py-24">
