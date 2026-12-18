@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf7f2;
+    color: #18231f;
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: #faf7f2;
+    color: #18231f;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.emerald-gradient {
+  background: linear-gradient(135deg, #102a24 0%, #193e35 55%, #0f2520 100%);
+}
+
+.champagne-text {
+  background: linear-gradient(135deg, #dfc07c 0%, #b88c3a 60%, #9b7024 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
